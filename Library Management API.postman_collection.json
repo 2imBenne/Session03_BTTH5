@@ -1,0 +1,347 @@
+{
+  "info": {
+    "_postman_id": "85a4dd10-b35c-4065-99ef-e07a9ba97a10",
+    "name": "Library Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48837555",
+    "_collection_link": "https://go.postman.co/collection/48837555-85a4dd10-b35c-4065-99ef-e07a9ba97a10?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetAll",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "GetAll",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/books",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"status\": \"success\",\n    \"count\": 2,\n    \"data\": [\n        {\n            \"id\": \"101\",\n            \"title\": \"Clean Code\",\n            \"author\": \"Robert C. Martin\",\n            \"year\": 2008,\n            \"available\": true\n        },\n        {\n            \"id\": \"102\",\n            \"title\": \"The Pragmatic Programmer\",\n            \"author\": \"Andrew Hunt\",\n            \"year\": 1999,\n            \"available\": false\n        }\n    ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "GetById",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "GetById",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/books/101",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "books",
+                "101"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"id\": \"101\",\n        \"title\": \"Clean Code\",\n        \"author\": \"Robert C. Martin\",\n        \"year\": 2008,\n        \"available\": true\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Add",
+      "request": {
+        "method": "POST",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Add",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": \"101\",\r\n  \"title\": \"Clean Code: A Handbook of Agile Software Craftsmanship\",\r\n  \"author\": \"Robert C. Martin\",\r\n  \"year\": 2008,\r\n  \"available\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/books",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "books"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n  \"message\": \"Thêm sách thành công\",\n  \"data\": {\n    \"id\": \"101\",\n    \"title\": \"Clean Code: A Handbook of Agile Software Craftsmanship\",\n    \"author\": \"Robert C. Martin\",\n    \"year\": 2008,\n    \"available\": true\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PUT",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Update",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Clean Code (Updated Edition)\",\r\n  \"author\": \"Robert C. Martin\",\r\n  \"year\": 2009,\r\n  \"available\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/books/101",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "books",
+                "101"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"message\": \"Cập nhật thông tin sách thành công\",\n    \"data\": {\n        \"id\": \"101\",\n        \"title\": \"Clean Code (Updated Edition)\",\n        \"author\": \"Robert C. Martin\",\n        \"year\": 2009,\n        \"available\": false\n    }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete",
+      "request": {
+        "method": "DELETE",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Delete",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/books/101",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "books",
+                "101"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "",
+          "header": [],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\r\n  \"message\": \"Xóa sách thành công\",\r\n  \"id_deleted\": \"101\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "GetByAuthor",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "GetByAuthor",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/books?author=Robert C. Martin",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "books"
+              ],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "Robert C. Martin"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "description": "",
+              "type": "text"
+            }
+          ],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\n    \"status\": \"success\",\n    \"count\": 1,\n    \"data\": [\n        {\n            \"id\": \"101\",\n            \"title\": \"Clean Code\",\n            \"author\": \"Robert C. Martin\",\n            \"year\": 2008,\n            \"available\": true\n        }\n    ]\n}"
+        },
+        {
+          "name": "GetByAuthor",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/books?author=Robert C. Martin",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "books"
+              ],
+              "query": [
+                {
+                  "key": "author",
+                  "value": "Robert C. Martin"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "",
+          "header": [],
+          "cookie": [
+            {
+              "expires": "Invalid Date",
+              "domain": "",
+              "path": ""
+            }
+          ],
+          "body": "{\r\n  \"status\": \"success\",\r\n  \"count\": 0,\r\n  \"data\": []\r\n}"
+        }
+      ]
+    }
+  ]
+}
